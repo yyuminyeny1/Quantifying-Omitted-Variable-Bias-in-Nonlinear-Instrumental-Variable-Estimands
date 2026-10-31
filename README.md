@@ -126,8 +126,8 @@ The plots are drawn on the active graphics device. To save them as PNG files, un
 * Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W. and Robins, J.
   (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics
   Journal*, 21(1), C1–C68.
-* Chernozhukov, V., Cinelli, C., Newey, W., Sharma, A. and Syrgkanis, V. Long story short: Omitted
-  variable bias in causal machine learning.
+* Chernozhukov, V., Cinelli, C., Newey, W., Sharma, A. and Syrgkanis, V. (2026). Long story short: Omitted
+  variable bias in causal machine learning. *The Review of Economics and Statistics*, forthcoming.
 * Stoye, J. (2009). More on confidence intervals for partially identified parameters. *Econometrica*,
   77(4), 1299–1315.
 
