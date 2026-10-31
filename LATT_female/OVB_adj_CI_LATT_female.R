@@ -305,4 +305,4 @@ legend("topright", legend = c(expression(paste(CI[list(0.95,u)]^list(phi[t],"*")
                               expression(paste(CI[list(0.95,l)]^list(phi[t],"*")))),
        lty = c(1,1), col = c(4,2), lwd = c(3,3))
 
-# dev.off()
+#dev.off()

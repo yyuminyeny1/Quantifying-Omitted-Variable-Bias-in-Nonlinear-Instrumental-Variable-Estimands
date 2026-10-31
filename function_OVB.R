@@ -924,7 +924,7 @@ stoye_ci_min_length<-function(theta_l, theta_u, sigma_l,
   # 1. Shrinkage of the width (Stoye 2009, p.1306-1307)
   # b_N -> 0 and sqrt(N) * b_N -> Inf; in t-stat units the threshold is sqrt(log log N)
   delta_hat <- theta_u - theta_l
-  b_N <- sqrt(log(log(N)) / N)
+  b_N <- sqrt(log(log(N)) / N)*max(sigma_u, sigma_l)
   delta_star <- if (delta_hat > b_N) delta_hat else 0
   
   eval_f <- function(x) x[1] * sigma_l + x[2] * sigma_u
