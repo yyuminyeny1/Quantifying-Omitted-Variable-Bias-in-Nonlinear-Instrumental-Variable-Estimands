@@ -191,7 +191,7 @@ rownames(res_OVB_b)<-c("LATT","lambda","gamma")
 round(res_OVB_b, 3)
 
 ## -----------------------------------------------------
-## Contour of the lower bound of 1-tau CI for lambda-   (Figure 1, left panel)
+## Contour of the lower bound of 1-tau CI for lambda-   (Figure 5, left panel)
 ## Needs: lambda, sig_y2m, v2m (median estimates, eq. 42),
 ##        cov_main (Omega^Med, sqrt(n) scale, eq. 43, order lambda, gamma, nu2, sig_y2, sig_d2),
 ##        nobs (the n used to build cov_main), rho_y
@@ -259,7 +259,7 @@ abline(v = 0, lty = 3, col = 4)
 #dev.off()
 
 ## ------------------------------------------------------
-## Contour of the lower bound of 1-tau CI for gamma-   (Figure 1, right panel)
+## Contour of the lower bound of 1-tau CI for gamma-   (Figure 5, right panel)
 ## Needs: gamma, sig_d2m, v2m (median estimates, eq. 42),
 ##        cov_main (Omega^Med, sqrt(n) scale, eq. 43, order lambda, gamma, nu2, sig_y2, sig_d2),
 ##        nobs (the n used to build cov_main), rho_d
@@ -333,7 +333,7 @@ abline(v = 0, lty = 3, col = 4)
 #dev.off()
 
 ## --------------------------------------------------
-## Plot of phi^+_{t,1-tau} and phi^-_{t,tau} against t   (Figure 3, left panel: men)
+## Plot of phi^+_{t,1-tau} and phi^-_{t,tau} against t   (Figure 6, right panel: female)
 ## Needs (men's sample): lambda, gamma, v2m, sig_y2m, sig_d2m (median estimates, eq. 42),
 ##        cov_main (Omega^Med, sqrt(n) scale, eq. 43, order lambda, gamma, nu2, sig_y2, sig_d2),
 ##        nobs (the n used to build cov_main), rho_y, rho_d,
@@ -344,7 +344,7 @@ taux<-0.025                              ## One sided (1 - tau) significant leve
 tx<-qnorm(1-taux)
 
 ## OVB terms at the calibrated sensitivity parameters
-## (set here, so cx, dx, ex, fx are not left over from the Figure 1 grid loops)
+## (set here, so cx, dx, ex, fx are not left over from the Figure 5 grid loops)
 S_Y<-sqrt(v2m*sig_y2m)
 S_D<-sqrt(v2m*sig_d2m)
 zeta_y<-abs(rho_y)*C_Y*C_alpha           ## zeta_{Y,alpha}

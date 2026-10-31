@@ -261,7 +261,7 @@ result_theta0<-c(theta0_OVBadj[1], theta0_OVBadj[2],
                  mean(result$c_l), mean(result$c_u),
                  mean(result$delta_star))
 
-## Results of Table 4 (Male)
+## Results of Table 5 (male)
 result1<-rbind(result_theta0, result_lam1, result_gam1)
 colnames(result1)<-c("OVB_adj_CI_low","OVB_adj_CI_up",
                      "Low_tau","Up_tau","c_l","c_u","l_hat*")
@@ -270,7 +270,7 @@ round(result1, 3)
 
 ## --------------------------------------------------
 ## Plot upper and lower bounds of (1 - tau) OVB-adj CI of phi_t over t 
-
+## Figure 8 left panel (male)
 #png(file="men_LATT_adj_005.png",type="cairo", 
 #    width=6, height=6, units="in", res=300)
     

@@ -269,7 +269,7 @@ round(result1, 3)
 
 ## --------------------------------------------------
 ## Plot upper and lower bounds of (1 - tau) OVB-adj CI of phi_t over t 
-
+## Figure 8 (right panel)
 #png(file="women_LATT_adj_005.png",type="cairo", 
 #    width=6, height=6, units="in", res=300)
     
