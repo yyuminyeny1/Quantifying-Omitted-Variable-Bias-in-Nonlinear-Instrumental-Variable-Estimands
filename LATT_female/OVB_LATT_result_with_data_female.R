@@ -233,23 +233,28 @@ for(i in 1:length(C_Y2)){
 }
 
 lam_low<-res_lam_ovb_low[1,1]            ## usual lower CI bound of lambda (zeta = 0)
+rsq<-1/(1+C_alpha2^2)
+one_rsq<-1-rsq
+sq_C_Y2<-C_Y2^2
 
 ## Plot
-#png(file="women_LATT_med_ITT.png", type="cairo",
-#    width = 6, height = 6,
-#    units = "in", res = 300)
+#png(file="women_LATT_med_ITT.png", type="cairo", 
+#    width = 6, height = 6, units = "in", res = 300)
+par(mar = c(4, 4.5, 3, 2))
 
-contour(x = C_Y2, y = C_alpha2, z = res_lam_ovb_low,
-        col = c(2,2,2,2,2,1,2,2,2,2,2,2,2,2),
-        levels = seq(-500, 500, by = 100),
-        lty = c(1,1,1,1,1,2,1,1,1,1,1,1,1,1),
+contour(x = sq_C_Y2, y = one_rsq, z = res_lam_ovb_low,
+        col = c(2,2,2,2,2,1,2,2,2,2,2,2,2),
+        levels = seq(-500, 400, by = 100),
+        lty = c(1,1,1,1,1,2,1,1,1,1,1,1,1),
         lwd = 2, main = expression(lambda^"-"),
         labcex = 1.2,
-        xlim = c(-0.01, 0.2), ylim = c(-0.01, 0.2),
-        xlab = expression(C[Y]),
-        ylab = expression(C[alpha]),
+        xlim = c(-0.0025, 0.04), ylim = c(-0.0025, 0.04),
+        xlab = "", ylab = "",
         cex.lab = 1.2,
         cex.main = 1.8, cex.axis = 1.2)
+
+title(xlab = expression(R[Y - g[Ys] %~% g[Y] - g[Ys]]^2), line = 3, cex.lab = 1.2)
+title(ylab = expression(1 - R[alpha %~% alpha[s]]^2), line = 2.5, cex.lab = 1.2)
 points(x = 0, y = 0, pch = 17)
 text(x = 0, y = 0, labels = round(lam_low,2),
      pos =1, cex = 1.2)
@@ -301,6 +306,9 @@ for(i in 1:length(C_D2)){
 }
 
 gam_low<-res_gam_ovb_low[1,1]            ## usual lower CI bound of gamma (zeta = 0)
+rsq<-1/(1+C_alpha2^2)
+one_rsq<-1-rsq
+sq_C_D2<-C_D2^2
 
 ## Contour levels: the zero contour (cut-off of C_alpha C_D) is drawn as a black dash-dot line,
 ## the others in red; levels every 0.1 over the range of the surface
@@ -312,18 +320,21 @@ lev[is_zero]<-0
 ## Plot
 #png(file="women_LATT_med_PC.png", type="cairo", 
 #    width=6, height=6, units="in", res=300)
+par(mar = c(4, 4.5, 3, 2))
 
-contour(x = C_D2, y = C_alpha2, z = res_gam_ovb_low,
+contour(x = sq_C_D2, y = one_rsq, z = res_gam_ovb_low,
         levels = lev,
         col = ifelse(is_zero, 1, 2),
         lty = ifelse(is_zero, 4, 1),
         lwd = 2, main = expression(gamma^"-"),
         labcex = 1.2,
-        xlim = c(-0.05, 1), ylim = c(-0.05, 1),
-        xlab = expression(C[D]),
-        ylab = expression(C[alpha]),
+        xlim = c(-0.0625, 1), ylim = c(-0.03, 0.5),
+        xlab = "", ylab = "",
         cex.lab = 1.2,
         cex.main = 1.8, cex.axis = 1.2)
+
+title(xlab = expression(R[D - g[Ds] %~% g[D] - g[Ds]]^2), line = 3, cex.lab = 1.2)
+title(ylab = expression(1 - R[alpha %~% alpha[s]]^2), line = 2.5, cex.lab = 1.2)
 points(x = 0, y = 0, pch = 17)
 text(x = 0, y = 0, labels = round(gam_low, 2),
      pos =1, cex = 1.2)
