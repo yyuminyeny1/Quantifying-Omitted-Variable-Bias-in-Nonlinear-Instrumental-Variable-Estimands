@@ -1,8 +1,8 @@
-# Quantifying Omitted Variable Bias in Nonlinear Instrumental Variable Estimators
+# Quantifying Omitted Variable Bias in Nonlinear Instrumental Variable Estimands
 
 R code for the empirical application in
 
-> Yu-Min Yen, *Quantifying Omitted Variable Bias in Nonlinear Instrumental Variable Estimators*, working paper, October 2026.
+> Yu-Min Yen, *Quantifying Omitted Variable Bias in Nonlinear Instrumental Variable Estimands*, working paper, October 2026.
 
 The paper develops omitted-variable-bias (OVB) bounds, sensitivity analysis and OVB-adjusted confidence
 intervals for nonlinear IV estimators. The estimation uses double machine learning (DML) with
