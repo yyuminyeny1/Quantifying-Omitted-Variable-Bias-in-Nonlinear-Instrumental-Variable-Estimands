@@ -13,8 +13,8 @@
 ##   sig_y2  : E[(Y - E[Y | Z, X])^2]
 ##   sig_d2  : E[(D - E[D | Z, X])^2]   (or E[Var(D | Z, X)] if D is binary)
 ##
-## Cross-fitting follows Chernozhukov et al. (2018). Fold-level estimates are
-## averaged (DML1). Aggregation across repeated sample splits (the "median"
+## Cross-fitting follows Chernozhukov et al. (2018). Fold-level estimates of lambda 
+## and gamma are averaged (DML2). Aggregation across repeated sample splits (the "median"
 ## version) is done by the caller.
 ##
 ## Inputs : y, d, z (numeric vectors; z binary 0/1), x (data.frame or matrix)
@@ -109,7 +109,7 @@ ovb_late_rf <- function(y, d, z, x,
     psi_sig_d2[test] <- resid_d^2
   }
   
-  ## ---- Point estimates (DML1: average of fold estimates) --------------------
+  ## ---- Point estimates (DML2: average of fold estimates of lambda and gamma) --------------------
   lambda <- mean(lambda_k)
   gamma  <- mean(gamma_k)
   late   <- lambda / gamma
@@ -161,8 +161,8 @@ ovb_late_rf <- function(y, d, z, x,
 ##   sig_y2  : E[(Y - E[Y | Z, X])^2]
 ##   sig_d2  : E[(D - E[D | Z, X])^2]   (or E[Var(D | Z, X)] if D is binary)
 ##
-## Cross-fitting follows Chernozhukov et al. (2018). Fold-level estimates are
-## averaged (DML1). As in the authors' replication code (VC2015/DMLonGitHub,
+## Cross-fitting follows Chernozhukov et al. (2018). Fold-level estimates of 
+## lambda and gamma are averaged (DML2). As in the authors' replication code (VC2015/DMLonGitHub,
 ## Moment_Functions.R), held-out observations whose estimated propensity lies
 ## outside (trim[1], trim[2]) are dropped before computing the scores; set
 ## trim = NULL to keep all observations.
@@ -266,7 +266,7 @@ ovb_late_rf_trim <- function(y, d, z, x,
     psi_sig_d2[test] <- resid_d^2
   }
   
-  ## ---- Point estimates (DML1: average of fold estimates) --------------------
+  ## ---- Point estimates (DML2: average of fold estimates of lambda and gamma) --------------------
   lambda <- mean(lambda_k)
   gamma  <- mean(gamma_k)
   late   <- lambda / gamma
@@ -327,8 +327,8 @@ ovb_late_rf_trim <- function(y, d, z, x,
 ## sensitivity parameters (C_alpha, C_Y, C_D) against observed covariates.
 ##
 ## Estimation mirrors ovb_late_rf(): random forests (ranger), K-fold
-## cross-fitting, fold-level averages (DML1), and propensity trimming that
-## drops held-out observations with p_hat outside (trim[1], trim[2]).
+## cross-fitting, fold-level averages of lambda and gamma (DML2), and 
+## propensity trimming that drops held-out observations with p_hat outside (trim[1], trim[2]).
 ##
 ## Arguments: as ovb_late_rf(), plus
 ##   groups : named list; each element gives the covariates dropped together,
@@ -441,8 +441,8 @@ ovb_late_rf_bm <- function(y, d, z, x,
 ##   sig_y2  : E[(Y - E[Y | Z, X])^2]
 ##   sig_d2  : E[(D - E[D | Z, X])^2]   (or E[Var(D | Z, X)] if D is binary)
 ##
-## Cross-fitting follows Chernozhukov et al. (2018). Fold-level estimates are
-## averaged (DML1). P_Z is estimated by the share of Z = 1 in each held-out fold,
+## Cross-fitting follows Chernozhukov et al. (2018). Fold-level estimates of lambda and gamma 
+## are averaged (DML2). P_Z is estimated by the share of Z = 1 in each held-out fold,
 ## and the influence functions account for its estimation (Hahn, 1998). Aggregation across repeated sample splits (the "median"
 ## version) is done by the caller.
 ##
@@ -540,7 +540,7 @@ ovb_latt_rf <- function(y, d, z, x,
     psi_sig_d2[test] <- resid_d^2
   }
   
-  ## ---- Point estimates (DML1: average of fold estimates) --------------------
+  ## ---- Point estimates (DML2: average of fold estimates of lambda and gamma) --------------------
   lambda <- mean(lambda_k)
   gamma  <- mean(gamma_k)
   latt   <- lambda / gamma
@@ -598,8 +598,8 @@ ovb_latt_rf <- function(y, d, z, x,
 ##   sig_y2  : E[(Y - E[Y | Z, X])^2]
 ##   sig_d2  : E[(D - E[D | Z, X])^2]   (or E[Var(D | Z, X)] if D is binary)
 ##
-## Cross-fitting follows Chernozhukov et al. (2018). Fold-level estimates are
-## averaged (DML1). P_Z is estimated by the share of Z = 1 in each held-out fold,
+## Cross-fitting follows Chernozhukov et al. (2018). Fold-level estimates of lambda and gamma 
+## are averaged (DML2). P_Z is estimated by the share of Z = 1 in each held-out fold,
 ## and the influence functions account for its estimation (Hahn, 1998). As in the authors' replication code (VC2015/DMLonGitHub,
 ## Moment_Functions.R), held-out observations whose estimated propensity lies
 ## outside (trim[1], trim[2]) are dropped before computing the scores; set
@@ -706,7 +706,7 @@ ovb_latt_rf_trim <- function(y, d, z, x,
     psi_sig_d2[test] <- resid_d^2
   }
   
-  ## ---- Point estimates (DML1: average of fold estimates) --------------------
+  ## ---- Point estimates (DML2: average of fold estimates of lambda and gamma) --------------------
   lambda <- mean(lambda_k)
   gamma  <- mean(gamma_k)
   latt   <- lambda / gamma
@@ -771,8 +771,8 @@ ovb_latt_rf_trim <- function(y, d, z, x,
 ## sensitivity parameters (C_alpha, C_Y, C_D) against observed covariates.
 ##
 ## Estimation mirrors ovb_latt_rf(): random forests (ranger), K-fold
-## cross-fitting, fold-level averages (DML1), and propensity trimming that
-## drops held-out observations with p_hat outside (trim[1], trim[2]).
+## cross-fitting, fold-level averages of lambda and gamma (DML2), and 
+## propensity trimming that drops held-out observations with p_hat outside (trim[1], trim[2]).
 ##
 ## Arguments: as ovb_latt_rf(), plus
 ##   groups : named list; each element gives the covariates dropped together,
