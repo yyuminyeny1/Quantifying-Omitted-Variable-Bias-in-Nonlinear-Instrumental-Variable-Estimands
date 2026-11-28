@@ -241,7 +241,7 @@ sq_C_Y2<-C_Y2^2
 ## Plot
 #png(file="men_LATT_med_ITT.png", type="cairo",
 #    width = 6, height = 6, units = "in", res = 300)
-par(mar = c(4, 4.5, 3, 2))
+#par(mar = c(4, 4.5, 3, 2))
 
 contour(x = sq_C_Y2, y = one_rsq, z = res_lam_ovb_low,
         col = 2,
@@ -321,12 +321,12 @@ lev[is_zero]<-0
 ## Plot
 #png(file="men_LATT_med_PC.png", type="cairo", 
 #    width=6, height=6, units="in", res=300)
-par(mar = c(4, 4.5, 3, 2))
+#par(mar = c(4, 4.5, 3, 2))
 
 contour(x = sq_C_D2, y = one_rsq, z = res_gam_ovb_low,
         levels = lev,
         col = ifelse(is_zero, 1, 2),
-        lty = ifelse(is_zero, 4, 1),
+        lty = ifelse(is_zero, 2, 1),
         lwd = 2, main = expression(gamma^"-"),
         labcex = 1.2,
         xlim = c(-0.0625, 1), ylim = c(-0.03, 0.5),
@@ -394,7 +394,7 @@ for(i in 1:length(seq_theta)){
 #    width=6, height=6, units="in", res=300)
 
 rangey<-range(c(phi_plus, phi_minus))
-rangex<-range(c(t_min, t_max))
+rangex<-range(c(t_min, t_max+200))
 ind_tx<-seq_theta>=0                     ## t >= 0: solid; t <= 0: dotted
 ind_neg<-seq_theta<=0                    ## includes t = 0 so the two pieces join
 

@@ -276,6 +276,7 @@ round(result1, 3)
     
 rangey<-range(c(result$ci_lower,result$ci_upper))
 rangex<-range(result$x)
+rangex[2]<-rangex[2]+200
 
 plot(x = result$x[result$x>=0], y = result$ci_upper[result$x>=0], 
      type = "l",
