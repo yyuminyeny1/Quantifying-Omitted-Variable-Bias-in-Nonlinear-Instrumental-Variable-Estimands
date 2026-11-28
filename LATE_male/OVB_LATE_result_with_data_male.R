@@ -317,12 +317,12 @@ lev[is_zero]<-0
 ## Plot
 #png(file="men_LATE_med_PC.png", type="cairo", 
 #    width=6, height=6, units="in", res=300)
-par(mar = c(4, 4.5, 3, 2))
+#par(mar = c(4, 4.5, 3, 2))
 
 contour(x = sq_C_D2, y = one_rsq, z = res_gam_ovb_low,
         levels = lev,
         col = ifelse(is_zero, 1, 2),
-        lty = ifelse(is_zero, 4, 1),
+        lty = ifelse(is_zero, 2, 1),
         lwd = 2, main = expression(gamma^"-"),
         labcex = 1.2,
         xlim = c(-0.0625, 1), ylim = c(-0.03, 0.5),
