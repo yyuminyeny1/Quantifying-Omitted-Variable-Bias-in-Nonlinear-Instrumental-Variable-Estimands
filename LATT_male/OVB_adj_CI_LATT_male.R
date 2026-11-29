@@ -266,7 +266,7 @@ result1<-rbind(result_theta0, result_lam1, result_gam1)
 colnames(result1)<-c("OVB_adj_CI_low","OVB_adj_CI_up",
                      "Low_tau","Up_tau","c_l","c_u","l_hat*")
 
-round(result1, 3)
+round(result1, 4)
 
 ## --------------------------------------------------
 ## Plot upper and lower bounds of (1 - tau) OVB-adj CI of phi_t over t 

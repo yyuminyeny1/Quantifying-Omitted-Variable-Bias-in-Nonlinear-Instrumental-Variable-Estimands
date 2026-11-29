@@ -11,7 +11,7 @@
 
 <meta name="author" content="yyu_m" />
 
-<meta name="date" content="2026-11-28" />
+<meta name="date" content="2026-11-29" />
 
 <title>OVB_adj_CI_LATT_male.R</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">OVB_adj_CI_LATT_male.R</h1>
 <h4 class="author">yyu_m</h4>
-<h4 class="date">2026-11-28</h4>
+<h4 class="date">2026-11-29</h4>
 
 </div>
 
@@ -614,11 +614,15 @@ result1&lt;-rbind(result_theta0, result_lam1, result_gam1)
 colnames(result1)&lt;-c(&quot;OVB_adj_CI_low&quot;,&quot;OVB_adj_CI_up&quot;,
                      &quot;Low_tau&quot;,&quot;Up_tau&quot;,&quot;c_l&quot;,&quot;c_u&quot;,&quot;l_hat*&quot;)
 
-round(result1, 3)</code></pre>
-<pre><code>##               OVB_adj_CI_low OVB_adj_CI_up  Low_tau   Up_tau   c_l   c_u l_hat*
-## result_theta0       -908.664      4268.475 -600.175 3961.827 1.960 1.960      0
-## result_lam1         -554.163      2611.788 -366.176 2423.873 1.960 1.960      0
-## result_gam1            0.593         0.635    0.596    0.632 1.959 1.961      0</code></pre>
+round(result1, 4)</code></pre>
+<pre><code>##               OVB_adj_CI_low OVB_adj_CI_up   Low_tau    Up_tau    c_l    c_u
+## result_theta0      -908.6640     4268.4748 -600.1750 3961.8267 1.9601 1.9598
+## result_lam1        -554.1629     2611.7878 -366.1761 2423.8728 1.9601 1.9598
+## result_gam1           0.5933        0.6346    0.5962    0.6317 1.9590 1.9610
+##               l_hat*
+## result_theta0      0
+## result_lam1        0
+## result_gam1        0</code></pre>
 <pre class="r"><code>## Plot upper and lower bounds of (1 - tau) OVB-adj CI of phi_t over t 
 ## Figure 8 left panel (male)
 #png(file=&quot;men_LATT_adj_005.png&quot;,type=&quot;cairo&quot;, 
