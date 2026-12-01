@@ -2,13 +2,9 @@
 
 R code for the empirical application in
 
-> Yu-Min Yen, *Quantifying Omitted Variable Bias in Nonlinear Instrumental Variable Estimands*, working paper, October 2026.
+> Yu-Min Yen, *Quantifying Omitted Variable Bias in Nonlinear Instrumental Variable Estimands*, working paper, November 2026.
 
-The paper develops omitted-variable-bias (OVB) bounds, sensitivity analysis and OVB-adjusted confidence
-intervals for nonlinear IV estimators. The estimation uses double machine learning (DML) with
-random-forest nuisance functions. This repository reproduces the application to the JTPA experiment:
-OVB analysis of the **LATE** and the **LATT** of JTPA services, done separately for adult **men** and
-**women**. The code produces Tables 1 to 5 and Figures 1 to 8 of the paper.
+The paper develops a framework for quantifying omitted variable bias (OVB) in causal parameters identified by instrumental variables (IVs), including the local average treatment effect (LATE), the local average treatment effect on the treated (LATT) and the causal parameter of the partially linear IV model. It derives bias decompositions, partial-identification bounds and OVB-adjusted confidence intervals, with the bounds estimated by double/debiased machine learning (DML). This repository reproduces the paper's application to the U.S. Job Training Partnership Act (JTPA) experiment: OVB analysis of the **LATE** and the **LATT** of JTPA services, carried out separately for adult men and women. The nuisance functions are estimated with random forests, using 5-fold cross-fitting and the median method over 101 random sample splits. The code produces Tables 1 to 5 and Figures 1 to 8 of the paper.
 
 ## Repository structure
 
